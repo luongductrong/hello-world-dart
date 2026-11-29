@@ -8,9 +8,9 @@
 ## Chặng 0: Bộ công cụ Dart CLI & Môi trường
 
 - [x] Cài đặt Dart SDK 3.14.0 (thông qua bộ công cụ Flutter) và xác nhận `dart --version`
-- [ ] Khởi tạo project thuần Dart (`dart create`), hiểu cấu trúc `pubspec.yaml`, `pubspec.lock`, `analysis_options.yaml` và quy ước thư mục `bin/`, `lib/`, `test/`
-- [ ] Nắm quy trình lệnh hàng ngày: `dart run`, `dart analyze` (tương đương ESLint / Clippy), `dart format`, `dart pub add` _(riêng `dart test` sẽ thực hành kỹ ở Chặng 5)_
-- [ ] Cấu hình extension Dart trong IDE và làm quen với bộ luật lint mặc định (`package:lints`)
+- [x] Khởi tạo project thuần Dart (`dart create`), hiểu cấu trúc `pubspec.yaml`, `pubspec.lock`, `analysis_options.yaml` và quy ước thư mục `bin/`, `lib/`, `test/`
+- [x] Nắm quy trình lệnh hàng ngày: `dart run`, `dart analyze` (tương đương ESLint / Clippy), `dart format`, `dart pub add` _(riêng `dart test` sẽ thực hành kỹ ở Chặng 5)_
+- [x] Cấu hình extension Dart trong IDE và làm quen với bộ luật lint mặc định (`package:lints`)
 
 ## Chặng 1: Cú pháp cốt lõi, Hệ thống Kiểu & Sound Null Safety
 
