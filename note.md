@@ -22,3 +22,28 @@
 Gõ code (theo dõi cảnh báo từ Dart extension) -> Lưu (`Ctrl + S` tự format) -> `dart analyze` -> `dart run`.
 
 ---
+
+### Bài 1.1: Biến (`var` / `final` / `const`) & Hệ thống Kiểu cơ bản
+
+#### 1. `var` vs `final` vs `const`
+
+- **`var`:** Biến có thể gán lại nhưng **khóa chặt kiểu** theo giá trị khởi tạo (tương đương `let` TS / `let mut` Rust). Tránh viết `var x;` không khởi tạo vì Dart sẽ đẩy kiểu về `dynamic`.
+- **`final`:** Chỉ gán **1 lần lúc runtime** (tương đương `const` JS/TS / `let` Rust). Nếu là `List`/`Map`, vẫn có thể thêm/sửa phần tử bên trong (như `finalTags.add(...)`).
+- **`const`:** Hằng số **compile-time** và **bất biến sâu (deeply immutable)**.
+  - **Canonicalization:** Hai biến `const` cùng giá trị trỏ về chung 1 địa chỉ bộ nhớ (`identical(a, b) == true`), còn `final` tạo 2 vùng nhớ riêng (`identical(c, d) == false`). Đây là cơ chế giúp Flutter bỏ qua rebuild Widget khi gắn `const`.
+  - **Lưu ý bẫy static type:** `const ['a']` vẫn có kiểu tĩnh là `List<String>` (Dart không có kiểu `readonly List` riêng), nên gọi `.add()` lên list `const` sẽ **không bị `dart analyze` báo lỗi** mà chỉ nổ `UnsupportedError` ở runtime.
+
+#### 2. Số, Phép chia & Chuỗi
+
+- Số chia thành `int` (64-bit native, hỗ trợ phân cách `3_600`) và `double` (IEEE 754), chung kiểu cha `num`.
+- **Phép chia:** `/` **luôn trả về `double`** (kể cả `10 / 2` ra `5.0`). Muốn chia lấy phần nguyên (ra `int`) bắt buộc dùng `~/` (ví dụ `totalSeconds ~/ 3_600`).
+- **String interpolation:** Biến đơn dùng `$x`, biểu thức hoặc khi có chữ cái dính sát ngay sau tên biến thì dùng `${hours}h`.
+- **Boolean:** Điều kiện `if` bắt buộc là `bool` thuần, không có truthy/falsy như JS.
+
+#### 3. Bộ ba `var` vs `Object?` vs `dynamic`
+
+- **`var`:** Suy luận kiểu tĩnh tại thời điểm khai báo, kiểm tra kiểu đầy đủ ở compile-time.
+- **`Object?` (tương đương `unknown` trong TS):** Chứa được mọi kiểu dữ liệu kể cả `null`, nhưng không cho gọi method trực tiếp — phải kiểm tra kiểu (`if (val is String)`) để kích hoạt **Type Promotion** rồi mới thao tác.
+- **`dynamic` (tương đương `any` trong TS):** Tắt hoàn toàn kiểm tra kiểu tĩnh, mất gợi ý và tô màu method trong IDE, sai tên hàm chỉ nổ `NoSuchMethodError` ở runtime. Chỉ dùng khi bất khả kháng (như parse JSON thô).
+
+---

@@ -22,6 +22,7 @@ Nội dung đối chiếu trọng tâm với **JavaScript / TypeScript**, kèm s
 ## 1. Giải đáp nhanh 3 thắc mắc cốt lõi về hệ thống kiểu của Dart
 
 ### Tại sao Dart không chia nhỏ `i8`, `i16`, `u32`, `f32` như Rust hay `byte`, `short`, `long` như Java?
+
 Dart được thiết kế hướng đến phát triển ứng dụng đa nền tảng (UI, mobile, web, CLI) nên ưu tiên sự **gọn gàng và tránh phải ép kiểu số qua lại rườm rà**. Thay vì hàng chục kiểu số khác nhau, Dart gom toàn bộ về đúng 3 kiểu cốt lõi:
 
 - **`num`**: Kiểu cha trừu tượng của cả số nguyên và số thực.
@@ -31,12 +32,15 @@ Dart được thiết kế hướng đến phát triển ứng dụng đa nền 
 Khi thực sự cần quản lý từng byte nhỏ gọn cho mảng dữ liệu lớn (ảnh, âm thanh, file nhị phân, buffer mạng), Dart tách riêng chúng vào thư viện **`dart:typed_data`** (`Uint8List`, `Int16List`, `Float32List`... — tương đương `TypedArray` trong JS/TS).
 
 ### "Mọi thứ trong Dart đều là Object" nghĩa là gì?
+
 Khác với Java (phân tách primitive `int` với wrapper `Integer`) hay Rust (giá trị nguyên thủy trên Stack), trong Dart **mọi giá trị đều là một thể hiện (instance) của một class** và kế thừa từ `Object?` — kể cả `int`, `double`, `bool`, `Function` và `null`. Nhờ vậy, bạn có thể gọi trực tiếp phương thức trên số như `42.isEven`, `(-5).abs()` hay `3.14159.toStringAsFixed(2)`.
 
-*(Về hiệu năng: trình biên dịch AOT/JIT của Dart vẫn tự động tối ưu unbox số nguyên và số thực ở tầng máy ảo/mã máy nên bạn không cần lo lắng về chi phí object cho biến thông thường).*
+_(Về hiệu năng: trình biên dịch AOT/JIT của Dart vẫn tự động tối ưu unbox số nguyên và số thực ở tầng máy ảo/mã máy nên bạn không cần lo lắng về chi phí object cho biến thông thường)._
 
 ### Có khác biệt gì giữa Dart Native (Mobile/Desktop/CLI) và Dart Web (Flutter Web)?
+
 **Có, và rất quan trọng với kiểu `int`:**
+
 - **Dart Native (Android, iOS, Windows, macOS, Linux, CLI):** `int` là số nguyên có dấu **64-bit** thực thụ.
 - **Dart Web (compile sang JavaScript):** Vì JS chỉ có duy nhất kiểu `number` (IEEE 754 64-bit float), `int` trong Dart Web thực chất được biểu diễn bằng số thực JS nên chỉ chính xác tuyệt đối tới $2^{53} - 1$.
 
@@ -46,13 +50,13 @@ Khác với Java (phân tách primitive `int` với wrapper `Integer`) hay Rust 
 
 ### 2.1. Các kiểu số dựng sẵn (`dart:core`)
 
-| Kiểu | Nền tảng | Số bit | Phạm vi giá trị | Dễ nhớ trong thực tế | Tương đương JS/TS / Java / Rust |
-| :--- | :--- | :---: | :--- | :--- | :--- |
-| **`int`** | Native (VM / AOT) | 64 (có dấu) | $-2^{63}$ đến $2^{63} - 1$<br>(`-9_223_372_036_854_775_808` đến `9_223_372_036_854_775_807`) | Khoảng $\pm 9.22 \times 10^{18}$ ($\pm 9.22$ tỷ tỷ) | `long` (Java), `i64` (Rust) |
-| **`int`** | Web (compile JS) | 53 (nguyên an toàn) | $-(2^{53} - 1)$ đến $2^{53} - 1$<br>(`-9_007_199_254_740_991` đến `9_007_199_254_740_991`) | Khoảng $\pm 9 \times 10^{15}$ ($\pm 9$ triệu tỷ) | `number` trong vùng `MAX_SAFE_INTEGER` (JS/TS) |
-| **`double`** | Native & Web | 64 (IEEE 754) | $\pm 1.797 \times 10^{308}$ (độ chính xác ~15-17 chữ số có nghĩa) | Số thực dấu phẩy động tiêu chuẩn | `number` (JS/TS), `double` (Java), `f64` (Rust) |
-| **`num`** | Native & Web | — | Kiểu cha chứa được cả `int` lẫn `double` | Dùng khi hàm nhận cả 2 loại số | `number` (JS/TS), `Number` (Java) |
-| **`BigInt`** | Native & Web | Tùy ý (Heap) | Không giới hạn (chỉ phụ thuộc RAM) | Số siêu lớn, mật mã, ID 128-bit | `bigint` (JS/TS), `BigInteger` (Java) |
+| Kiểu         | Nền tảng          |       Số bit        | Phạm vi giá trị                                                                              | Dễ nhớ trong thực tế                                | Tương đương JS/TS / Java / Rust                 |
+| :----------- | :---------------- | :-----------------: | :------------------------------------------------------------------------------------------- | :-------------------------------------------------- | :---------------------------------------------- |
+| **`int`**    | Native (VM / AOT) |     64 (có dấu)     | $-2^{63}$ đến $2^{63} - 1$<br>(`-9_223_372_036_854_775_808` đến `9_223_372_036_854_775_807`) | Khoảng $\pm 9.22 \times 10^{18}$ ($\pm 9.22$ tỷ tỷ) | `long` (Java), `i64` (Rust)                     |
+| **`int`**    | Web (compile JS)  | 53 (nguyên an toàn) | $-(2^{53} - 1)$ đến $2^{53} - 1$<br>(`-9_007_199_254_740_991` đến `9_007_199_254_740_991`)   | Khoảng $\pm 9 \times 10^{15}$ ($\pm 9$ triệu tỷ)    | `number` trong vùng `MAX_SAFE_INTEGER` (JS/TS)  |
+| **`double`** | Native & Web      |    64 (IEEE 754)    | $\pm 1.797 \times 10^{308}$ (độ chính xác ~15-17 chữ số có nghĩa)                            | Số thực dấu phẩy động tiêu chuẩn                    | `number` (JS/TS), `double` (Java), `f64` (Rust) |
+| **`num`**    | Native & Web      |          —          | Kiểu cha chứa được cả `int` lẫn `double`                                                     | Dùng khi hàm nhận cả 2 loại số                      | `number` (JS/TS), `Number` (Java)               |
+| **`BigInt`** | Native & Web      |    Tùy ý (Heap)     | Không giới hạn (chỉ phụ thuộc RAM)                                                           | Số siêu lớn, mật mã, ID 128-bit                     | `bigint` (JS/TS), `BigInteger` (Java)           |
 
 > **Cảnh báo chung về `double` (giống JS/Java/Rust):** Vì tuân theo chuẩn nhị phân IEEE 754, `0.1 + 0.2` trong Dart cũng cho ra `0.30000000000000004`. **Không dùng `double` để lưu tiền tệ** cần độ chính xác tuyệt đối — hãy lưu bằng `int` ở đơn vị nhỏ nhất (đồng, cent) hoặc dùng package `decimal`.
 
@@ -99,6 +103,7 @@ final double w = width.toDouble();     // Hợp lệ
    - Không quay vòng 64-bit, mà sau $2^{53} - 1$ sẽ bắt đầu **làm tròn mất độ chính xác từng đơn vị** giống hệt `number` của JavaScript (`9007199254740992 + 1 == 9007199254740992`).
 
 ### Giải pháp khi bài toán có nguy cơ tràn số
+
 Dart không có các method `checked_add` / `saturating_add` như Rust. Khi cần tính toán số nguyên vượt ngưỡng 64-bit (hoặc muốn đồng nhất hành vi tuyệt đối giữa Mobile và Web với số lớn hơn $2^{53} - 1$), hãy dùng **`BigInt`**:
 
 ```dart
@@ -115,20 +120,20 @@ Nếu bạn đã quen TypeScript, đây là phần giúp bạn làm chủ hoàn 
 
 ### 4.1. Bảng ánh xạ trực tiếp Dart $\leftrightarrow$ TypeScript $\leftrightarrow$ Rust
 
-| Kiểu trong Dart | Tương đương TypeScript | Tương đương Rust | Bản chất & Cách dùng đúng |
-| :--- | :--- | :--- | :--- |
-| **`Object?`** | `unknown` | — | **Top type (chứa được mọi thứ kể cả `null`) nhưng an toàn.** Phải kiểm tra kiểu (`if (x is String)`) trước khi gọi method riêng |
-| **`Object`** | `{}` *(mọi giá trị khác `null`)* | — | Kiểu cha của mọi giá trị **non-nullable**. Không cho phép gán `null` |
-| **`dynamic`** | `any` | — | **Tắt kiểm tra kiểu lúc compile.** Gọi bừa method nào cũng không báo đỏ, sai sẽ crash ở runtime (`NoSuchMethodError`). Hạn chế tối đa |
-| **`void`** | `void` | `()` *(unit)* | Biểu thị hàm không trả về giá trị có nghĩa (người gọi không nên dùng kết quả trả về) |
-| **`Never`** | `never` | `!` *(never)* | **Bottom type.** Biểu thị hàm **không bao giờ kết thúc bình thường** (luôn `throw` lỗi hoặc vòng lặp vô tận) |
-| **`Null`** | `null` | `None` *(trong `Option`)* | Kiểu duy nhất chỉ có 1 giá trị là `null` |
+| Kiểu trong Dart | Tương đương TypeScript           | Tương đương Rust          | Bản chất & Cách dùng đúng                                                                                                             |
+| :-------------- | :------------------------------- | :------------------------ | :------------------------------------------------------------------------------------------------------------------------------------ |
+| **`Object?`**   | `unknown`                        | —                         | **Top type (chứa được mọi thứ kể cả `null`) nhưng an toàn.** Phải kiểm tra kiểu (`if (x is String)`) trước khi gọi method riêng       |
+| **`Object`**    | `{}` _(mọi giá trị khác `null`)_ | —                         | Kiểu cha của mọi giá trị **non-nullable**. Không cho phép gán `null`                                                                  |
+| **`dynamic`**   | `any`                            | —                         | **Tắt kiểm tra kiểu lúc compile.** Gọi bừa method nào cũng không báo đỏ, sai sẽ crash ở runtime (`NoSuchMethodError`). Hạn chế tối đa |
+| **`void`**      | `void`                           | `()` _(unit)_             | Biểu thị hàm không trả về giá trị có nghĩa (người gọi không nên dùng kết quả trả về)                                                  |
+| **`Never`**     | `never`                          | `!` _(never)_             | **Bottom type.** Biểu thị hàm **không bao giờ kết thúc bình thường** (luôn `throw` lỗi hoặc vòng lặp vô tận)                          |
+| **`Null`**      | `null`                           | `None` _(trong `Option`)_ | Kiểu duy nhất chỉ có 1 giá trị là `null`                                                                                              |
 
 ### 4.2. Cẩn thận: `var` KHÔNG phải là một kiểu dữ liệu
 
 - **`var name = 'Dart';`**: `var` chỉ là từ khóa nhờ compiler suy luận kiểu. Sau dòng này, kiểu của `name` bị khóa cứng là `String` — gán `name = 123;` sẽ lỗi compile ngay lập tức.
 - **Bẫy chết người:** Nếu viết `var x;` mà **không gán giá trị khởi tạo**, Dart sẽ ngầm gán kiểu **`dynamic`** cho `x`!
-  - *Cách phòng tránh:* Luôn bật `strict-inference: true` trong `analysis_options.yaml` và khai báo rõ kiểu (`String? x;`) nếu chưa khởi tạo ngay.
+  - _Cách phòng tránh:_ Luôn bật `strict-inference: true` trong `analysis_options.yaml` và khai báo rõ kiểu (`String? x;`) nếu chưa khởi tạo ngay.
 
 ### 4.3. Ví dụ so sánh `Object?` và `dynamic`
 
@@ -166,19 +171,20 @@ int parsePositive(int? value) {
 ## 5. Giải tỏa nỗi lo "Tốn bộ nhớ": Khi nào dùng `dart:typed_data` & Bảng chọn kiểu thực chiến
 
 ### Sự thật về RAM trong Dart & Flutter
+
 - **Với biến cục bộ, tham số hàm, trường trong Class/State:** Cứ dùng `int` và `double` tiêu chuẩn. Tiết kiệm vài byte ở biến đơn lẻ hoàn toàn không mang lại lợi ích hiệu năng nào.
 - **Với mảng hàng trăm nghìn / hàng triệu phần tử số hoặc dữ liệu nhị phân (ảnh, file, socket, âm thanh):**
   Một `List<int>` thông thường trên hệ 64-bit tiêu tốn **8 bytes cho mỗi phần tử**. Nếu lưu ảnh 10 triệu byte bằng `List<int>`, bạn tốn tới **80 MB RAM**.
   Trong trường hợp này, hãy dùng **`dart:typed_data`** (giống `Uint8Array`, `Float32Array` ở JS/TS và `Vec<u8>`, `Vec<f32>` ở Rust):
 
-| Kiểu trong `dart:typed_data` | Số bit / phần tử | Phạm vi mỗi phần tử | Tương đương JS / Rust | Ứng dụng thực tế |
-| :--- | :---: | :--- | :--- | :--- |
-| **`Uint8List`** | 8-bit không dấu (1 byte) | `0` đến `255` | `Uint8Array` / `Vec<u8>` | Byte file, ảnh (`Image.memory`), mã hóa, gói tin mạng |
-| **`Int8List`** | 8-bit có dấu (1 byte) | `-128` đến `127` | `Int8Array` / `Vec<i8>` | Dữ liệu nhị phân có dấu kích thước nhỏ |
-| **`Uint16List`** / **`Int16List`** | 16-bit (2 bytes) | `0..65535` / `-32768..32767` | `Uint16Array` / `Vec<u16>` | Dữ liệu âm thanh PCM 16-bit, mã UTF-16 |
-| **`Uint32List`** / **`Int32List`** | 32-bit (4 bytes) | Khoảng $4.29$ tỷ / $\pm 2.14$ tỷ | `Uint32Array` / `Vec<u32>` | Điểm ảnh RGBA 32-bit, chỉ mục đồ họa |
-| **`Float32List`** | 32-bit thực (4 bytes) | $\pm 3.4 \times 10^{38}$ | `Float32Array` / `Vec<f32>` | Đồ họa, Canvas/Shader, mô hình AI (TFLite) |
-| **`Float64List`** | 64-bit thực (8 bytes) | $\pm 1.79 \times 10^{308}$ | `Float64Array` / `Vec<f64>` | Ma trận khoa học độ chính xác cao |
+| Kiểu trong `dart:typed_data`       |     Số bit / phần tử     | Phạm vi mỗi phần tử              | Tương đương JS / Rust       | Ứng dụng thực tế                                      |
+| :--------------------------------- | :----------------------: | :------------------------------- | :-------------------------- | :---------------------------------------------------- |
+| **`Uint8List`**                    | 8-bit không dấu (1 byte) | `0` đến `255`                    | `Uint8Array` / `Vec<u8>`    | Byte file, ảnh (`Image.memory`), mã hóa, gói tin mạng |
+| **`Int8List`**                     |  8-bit có dấu (1 byte)   | `-128` đến `127`                 | `Int8Array` / `Vec<i8>`     | Dữ liệu nhị phân có dấu kích thước nhỏ                |
+| **`Uint16List`** / **`Int16List`** |     16-bit (2 bytes)     | `0..65535` / `-32768..32767`     | `Uint16Array` / `Vec<u16>`  | Dữ liệu âm thanh PCM 16-bit, mã UTF-16                |
+| **`Uint32List`** / **`Int32List`** |     32-bit (4 bytes)     | Khoảng $4.29$ tỷ / $\pm 2.14$ tỷ | `Uint32Array` / `Vec<u32>`  | Điểm ảnh RGBA 32-bit, chỉ mục đồ họa                  |
+| **`Float32List`**                  |  32-bit thực (4 bytes)   | $\pm 3.4 \times 10^{38}$         | `Float32Array` / `Vec<f32>` | Đồ họa, Canvas/Shader, mô hình AI (TFLite)            |
+| **`Float64List`**                  |  64-bit thực (8 bytes)   | $\pm 1.79 \times 10^{308}$       | `Float64Array` / `Vec<f64>` | Ma trận khoa học độ chính xác cao                     |
 
 ```dart
 import 'dart:typed_data';
@@ -189,15 +195,15 @@ final bytes = Uint8List.fromList([255, 128, 0]); // Chỉ tốn đúng 3 bytes d
 
 ### Bảng chọn kiểu thực chiến (Cheat Sheet)
 
-| Nhu cầu trong dự án Dart / Flutter | Chọn kiểu nào? | Lý do |
-| :--- | :--- | :--- |
-| Số nguyên thông thường (tuổi, số lượng, index, tiền VNĐ) | **`int`** | Mặc định, nhanh, gọn, dư sức tới $\pm 9.22$ tỷ tỷ trên Native |
-| Tọa độ UI, kích thước Widget (`width`, `height`, `padding`), tỷ lệ | **`double`** | Chuẩn của toàn bộ Flutter Layout Engine |
-| Hàm tiện ích nhận cả `int` và `double` (như `clamp`, tính tổng) | **`num`** | Linh hoạt mà vẫn đảm bảo an toàn kiểu |
-| Số siêu lớn vượt $2^{53}-1$ cần đồng bộ Web & Mobile, mật mã | **`BigInt`** | Chính xác tuyệt đối, không bị tràn hay mất chữ số |
-| Buffer file, ảnh, stream byte mạng | **`Uint8List`** | Nhẹ gấp 8 lần `List<int>`, tương thích chuẩn với `dart:io` & Flutter |
-| Dữ liệu không rõ kiểu từ nguồn ngoài (JSON, API) | **`Object?`** (hoặc `Map<String, Object?>`) | An toàn hơn `dynamic`, ép kiểm tra kiểu trước khi dùng |
-| Trả về nhiều giá trị gọn nhẹ từ hàm (tọa độ, kết quả kèm lỗi) | **Record** `(int, String)` | Không cần tạo class rác, bất biến, so sánh theo giá trị |
+| Nhu cầu trong dự án Dart / Flutter                                 | Chọn kiểu nào?                              | Lý do                                                                |
+| :----------------------------------------------------------------- | :------------------------------------------ | :------------------------------------------------------------------- |
+| Số nguyên thông thường (tuổi, số lượng, index, tiền VNĐ)           | **`int`**                                   | Mặc định, nhanh, gọn, dư sức tới $\pm 9.22$ tỷ tỷ trên Native        |
+| Tọa độ UI, kích thước Widget (`width`, `height`, `padding`), tỷ lệ | **`double`**                                | Chuẩn của toàn bộ Flutter Layout Engine                              |
+| Hàm tiện ích nhận cả `int` và `double` (như `clamp`, tính tổng)    | **`num`**                                   | Linh hoạt mà vẫn đảm bảo an toàn kiểu                                |
+| Số siêu lớn vượt $2^{53}-1$ cần đồng bộ Web & Mobile, mật mã       | **`BigInt`**                                | Chính xác tuyệt đối, không bị tràn hay mất chữ số                    |
+| Buffer file, ảnh, stream byte mạng                                 | **`Uint8List`**                             | Nhẹ gấp 8 lần `List<int>`, tương thích chuẩn với `dart:io` & Flutter |
+| Dữ liệu không rõ kiểu từ nguồn ngoài (JSON, API)                   | **`Object?`** (hoặc `Map<String, Object?>`) | An toàn hơn `dynamic`, ép kiểm tra kiểu trước khi dùng               |
+| Trả về nhiều giá trị gọn nhẹ từ hàm (tọa độ, kết quả kèm lỗi)      | **Record** `(int, String)`                  | Không cần tạo class rác, bất biến, so sánh theo giá trị              |
 
 ---
 
@@ -264,13 +270,14 @@ final String s2 = 3.14159.toStringAsFixed(2); // '3.14'
     print(emoji.length);       // In ra: 2 (số UTF-16 code units, giống JS!)
     print(emoji.runes.length); // In ra: 1 (số Unicode code points UTF-32)
     ```
-    *(Khi làm Flutter cần cắt chuỗi hay đếm ký tự hiển thị chính xác với mọi emoji phức tạp như cờ quốc gia hay emoji gia đình, hãy dùng package chuẩn `package:characters` — `text.characters.length`).*
+    _(Khi làm Flutter cần cắt chuỗi hay đếm ký tự hiển thị chính xác với mọi emoji phức tạp như cờ quốc gia hay emoji gia đình, hãy dùng package chuẩn `package:characters` — `text.characters.length`)._
 - **`Symbol`**: Biểu diễn định danh (ví dụ `#mySymbol`), chủ yếu dùng nội bộ cho reflection hoặc API ít gặp, gần như không cần dùng trong code ứng dụng hằng ngày.
 
 ### 7.2. Kiểu gộp & Tập hợp (Records & Collections)
 
 - **Records (Dart 3 — tương đương Tuple ở Rust & Object literal nhẹ ở TS):**
-  Kiểu dữ liệu ẩn danh, **bất biến**, kích thước cố định, có thể chứa cả trường theo vị trí (*positional*) lẫn theo tên (*named*), và **tự động so sánh theo giá trị (value equality)**:
+  Kiểu dữ liệu ẩn danh, **bất biến**, kích thước cố định, có thể chứa cả trường theo vị trí (_positional_) lẫn theo tên (_named_), và **tự động so sánh theo giá trị (value equality)**:
+
   ```dart
   // Positional record
   final (int, String) point = (10, 'A');
@@ -289,12 +296,12 @@ final String s2 = 3.14159.toStringAsFixed(2); // '3.14'
   ```
 
 - **`List<T>`** (tương đương `Array<T>` ở JS/TS, `ArrayList<T>` ở Java, `Vec<T>` ở Rust):
-  - Mặc định là danh sách co giãn (*growable*): `final items = <String>['a', 'b'];`.
+  - Mặc định là danh sách co giãn (_growable_): `final items = <String>['a', 'b'];`.
   - Có thể tạo danh sách độ dài cố định (không gọi được `.add()`/`.remove()`): `final fixed = List<int>.filled(5, 0);`.
 
 - **`Set<T>`** (tương đương `Set<T>` ở JS/TS, `LinkedHashSet<T>` ở Java):
   - Tập hợp các phần tử duy nhất, **mặc định giữ nguyên thứ tự chèn**.
-  - *Bẫy cú pháp:* `{}` rỗng mặc định là **`Map<dynamic, dynamic>`**, không phải `Set`! Muốn tạo `Set` rỗng phải ghi rõ kiểu: `final ids = <int>{};` hoặc `final Set<int> ids = {};`.
+  - _Bẫy cú pháp:_ `{}` rỗng mặc định là **`Map<dynamic, dynamic>`**, không phải `Set`! Muốn tạo `Set` rỗng phải ghi rõ kiểu: `final ids = <int>{};` hoặc `final Set<int> ids = {};`.
 
 - **`Map<K, V>`** (tương đương `Map` / Object từ điển ở JS/TS, `LinkedHashMap` ở Java):
   - Lưu cặp key-value, **mặc định giữ nguyên thứ tự chèn**:
