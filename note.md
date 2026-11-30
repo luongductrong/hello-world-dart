@@ -47,3 +47,26 @@ Gõ code (theo dõi cảnh báo từ Dart extension) -> Lưu (`Ctrl + S` tự fo
 - **`dynamic` (tương đương `any` trong TS):** Tắt hoàn toàn kiểm tra kiểu tĩnh, mất gợi ý và tô màu method trong IDE, sai tên hàm chỉ nổ `NoSuchMethodError` ở runtime. Chỉ dùng khi bất khả kháng (như parse JSON thô).
 
 ---
+
+### Bài 1.2: Sound Null Safety & Từ khóa `late`
+
+#### 1. Sound Null Safety (`T` vs `T?`)
+
+- Khác với TypeScript (chỉ kiểm tra lúc compile), Dart bảo đảm **an toàn null từ compile-time tới runtime**: biến kiểu `String` không bao giờ chứa `null`; muốn cho phép `null` phải khai báo `String?` (biến cục bộ nullable mặc định là `null`).
+- **Bộ toán tử xử lý null:**
+  - `?.` và `?[]`: truy cập thuộc tính/phần tử an toàn (trả về `null` nếu vế trái `null`).
+  - `??`: giá trị dự phòng khi vế trái `null` (thay cho `||` bên JS vì `||` trong Dart chỉ nhận `bool`).
+  - `??=`: chỉ gán giá trị nếu biến hiện tại đang `null`.
+  - `!` (Null assertion): khẳng định biến khác `null` (giống `!` TS / `.unwrap()` Rust). Nếu sai, ném `TypeError` ngay tại vị trí dấu `!`.
+
+#### 2. Flow Analysis & Type Promotion
+
+- Khi kiểm tra `if (x == null) return;` hoặc `if (x != null)`, trình biên dịch tự động thăng cấp (promote) biến cục bộ từ `T?` thành `T` ở các dòng sau đó mà không cần dùng thêm `?.` hay `!`.
+- **Giới hạn cần nhớ:** Type promotion mặc định chỉ áp dụng cho **biến cục bộ** (và private `final` field bắt đầu bằng `_`), không tự áp dụng cho public field của class (do getter có thể bị override).
+
+#### 3. Từ khóa `late`
+
+- **Khởi tạo trễ:** Khai báo biến non-nullable chưa gán giá trị ngay (`late String sessionId;`) để gán sau (thường dùng trong `initState()` của Flutter). Nếu đọc trước khi gán sẽ gây `LateInitializationError` ở runtime.
+- **Khởi tạo lười (Lazy):** Kết hợp `late final config = loadConfig();` — biểu thức vế phải **chưa chạy** lúc khai báo mà chỉ thực thi đúng 1 lần duy nhất khi biến được đọc lần đầu tiên.
+
+---
