@@ -2,9 +2,9 @@
 
 1. **`dart analyze`** — _Kiểm tra kiểu dữ liệu & bắt lỗi lint tĩnh_ (tương đương `cargo check` + `cargo clippy` hoặc `tsc` + `eslint`).
 2. **`dart run`** — _Biên dịch JIT và chạy trực tiếp_ (tương đương `cargo run`).
-   - `dart run`: tự động chạy file trùng tên package trong `bin/` (ví dụ `bin/hello_world_dart.dart`).
+   - `dart run`: tự động chạy file trùng tên package trong `bin/` (ví dụ `bin/hello_world.dart`).
    - `dart run bin/ten_file.dart` hoặc viết tắt `dart run :ten_file`: chạy một entry point khác trong `bin/`.
-   - Khi cần build ra file thực thi độc lập tối ưu tốc độ (AOT native binary, giống `cargo build --release`), dùng `dart compile exe bin/hello_world_dart.dart`.
+   - Khi cần build ra file thực thi độc lập tối ưu tốc độ (AOT native binary, giống `cargo build --release`), dùng `dart compile exe bin/hello_world.dart`.
 3. **`dart format .`** — _Tự động chuẩn hóa định dạng toàn bộ project_ (tương đương `cargo fmt`).
 4. **`dart test`** & **`dart pub add`** _(sẽ thực hành ở các chặng sau)_:
    - `dart test`: quét và chạy mọi file `*_test.dart` trong thư mục `test/`.

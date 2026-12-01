@@ -1,4 +1,4 @@
-// lib\hello_world_dart.dart
+// lib\hello_world.dart
 
 int calculate() {
   return 6 * 7;

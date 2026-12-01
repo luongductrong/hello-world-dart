@@ -1,0 +1,15 @@
+// bin\hello_world.dart
+
+// import 'package:hello_world/hello_world.dart' as hello_world;
+
+// import 'package:hello_world/lesson_1_1.dart' as lesson_1_1;
+
+// import 'package:hello_world/lesson_1_2.dart' as lesson_1_2;
+
+import 'package:hello_world/lesson_1_3.dart' as lesson_1_3;
+
+void main(List<String> arguments) {
+  // print('Hello world: ${hello_world.calculate()}!');
+
+  lesson_1_3.run();
+}
