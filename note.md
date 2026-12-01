@@ -104,3 +104,23 @@ Gõ code (theo dõi cảnh báo từ Dart extension) -> Lưu (`Ctrl + S` tự fo
    - Kết hợp với `??` để fallback về giá trị mặc định gọn gàng: `final port = int.tryParse(rawPort) ?? defaultPort;`.
 
 ---
+
+### Bài 2.1: Collections (`List`, `Set`, `Map`) & Bản chất Lazy của `Iterable<T>`
+
+#### 1. Bộ ba Collection cốt lõi & Các hàm khởi tạo / cập nhật hữu ích
+
+- **`List<T>`:** Mảng động theo thứ tự; truy cập ngoài biên (`list[99]`) ném `RangeError`.
+  - **`List.generate(int length, E Function(int index) generator, {bool growable = true})`:** Tạo nhanh một danh sách gồm `length` phần tử bằng cách chạy hàm `generator` cho từng chỉ số `0 .. length - 1` (ví dụ `List.generate(10, (i) => i + 1)` -> `[1, 2, ..., 10]`). Rất hay dùng để sinh danh sách Widget động hoặc dữ liệu mẫu.
+- **`Set<T>`:** Không chứa phần tử trùng lặp, duy trì thứ tự chèn (`LinkedHashSet`).
+- **`Map<K, V>`:** Bảng key-value; truy cập `map[key]` trả về `V?`.
+  - `map.putIfAbsent(key, () => defaultValue)`: chỉ chèn nếu key chưa tồn tại (trả về giá trị hiện có hoặc mới chèn).
+  - `map.update(key, (oldVal) => newVal, ifAbsent: () => initVal)`: cập nhật giá trị dựa trên giá trị cũ.
+- **Bẫy dấu ngoặc nhọn `{}` rỗng:** Viết `final x = {};` luôn bị suy luận là `Map<dynamic, dynamic>`, **không** phải `Set`. Muốn tạo `Set` rỗng bắt buộc ghi rõ kiểu: `final s = <String>{};`.
+
+#### 2. Bản chất Lazy của `Iterable<T>` (Giống `Iterator` Rust, khác `Array` JS)
+
+- Các hàm biến đổi trên `Iterable` như `.where()` (lọc), `.map()` (biến đổi), `.take(n)`, `.skip(n)`, `.whereType<T>()` (lọc an toàn theo kiểu) đều chạy **lazy** — chưa thực thi ngay khi gọi mà chỉ tạo pipeline.
+- Pipeline chỉ chạy khi gặp **thao tác tiêu thụ** (`.toList()`, `.toSet()`, `.fold()`, `.first`, vòng lặp `for-in`), giúp tận dụng **short-circuiting** (ví dụ `.take(2).toList()` dừng ngay khi đủ 2 phần tử thỏa mãn).
+- **Cộng dồn với `.fold<R>(initialValue, (acc, item) => acc + ...)`:** Tương đương `.reduce(fn, init)` bên JS; trả về giá trị cộng dồn mới mà không cần gán lại `acc += ...`.
+
+---
