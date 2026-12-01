@@ -17,8 +17,8 @@
 - [x] Biến và tính bất biến: `var`, `final`, `const` — phân biệt rõ runtime `final` và compile-time `const` (khác với `const` trong JS và là nền tảng tối ưu hiệu năng Widget trong Flutter)
 - [x] Kiểu dữ liệu cơ bản (`int`, `double`, `num`, `String` interpolation, `bool`) và bộ ba dễ nhầm: `var` vs `Object?` vs `dynamic` (đối chiếu với `any` và `unknown` của TypeScript)
 - [x] Sound Null Safety: `T` vs `T?`, các toán tử `?.`, `??`, `??=`, `!`, cơ chế type promotion và từ khóa `late` (khi nào nên dùng, khi nào dễ gây lỗi runtime)
-- [ ] Hàm & Tham số kiểu Dart: arrow syntax `=>`, **named parameters** (`{required String title, int? count}`) và optional positional parameters (`[int x = 0]`) — cú pháp cốt lõi để xây dựng cây Widget trong Flutter
-- [ ] Điều khiển luồng cơ bản & Cascade notation (`..`, `?..`)
+- [x] Hàm & Tham số kiểu Dart: arrow syntax `=>`, **named parameters** (`{required String title, int? count}`) và optional positional parameters (`[int x = 0]`) — cú pháp cốt lõi để xây dựng cây Widget trong Flutter
+- [x] Điều khiển luồng cơ bản & Cascade notation (`..`, `?..`)
 - [ ] **Bài tập kết Chặng 1:** Công cụ CLI tạo & kiểm tra cấu hình ứng dụng (kết hợp `final`/`const`, null safety, named parameters, cascade notation và nhập xuất qua `dart:io`)
 
 ## Chặng 2: Collections & Tư duy Khai báo (Declarative UI Mindset)

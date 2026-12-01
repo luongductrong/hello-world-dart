@@ -70,3 +70,25 @@ Gõ code (theo dõi cảnh báo từ Dart extension) -> Lưu (`Ctrl + S` tự fo
 - **Khởi tạo lười (Lazy):** Kết hợp `late final config = loadConfig();` — biểu thức vế phải **chưa chạy** lúc khai báo mà chỉ thực thi đúng 1 lần duy nhất khi biến được đọc lần đầu tiên.
 
 ---
+
+### Bài 1.3: Hàm, Tham số kiểu Dart & Cascade Notation
+
+#### 1. Hàm & Cú pháp Arrow (`=>`)
+
+- Arrow `=> expr;` chỉ dùng cho **1 biểu thức đơn** (tự động `return`), không dùng khối `{ ... }` nhiều dòng như JS/TS.
+- **Bẫy từ JS/TS sang:** Viết `() => { 'a': 1 }` sẽ bị hiểu là trả về `Map`/`Set` chứ không phải thân hàm. Hàm nhiều dòng thì bỏ `=>` và dùng `{ ... }`.
+- **Function tear-off:** Truyền thẳng tên hàm khi trùng chữ ký (ví dụ `list.forEach(print);`) thay vì bọc closure `(x) => print(x)`.
+
+#### 2. Hệ thống Tham số (Named vs Optional Positional)
+
+- **Named parameters `{ ... }` (Cốt lõi của Flutter Widgets):** Mặc định là tùy chọn (`T?` hoặc có giá trị mặc định `= default`). Muốn ép buộc truyền thì thêm `required` ở đầu. Khi gọi có thể truyền theo bất kỳ thứ tự nào miễn đúng tên.
+- **Optional positional parameters `[ ... ]`:** Truyền theo đúng thứ tự vị trí, được phép bỏ qua từ phải sang trái (ví dụ `[double discount = 0.0, double tax = 0.1]`).
+- **Lưu ý:** Một hàm chỉ được chọn dùng `{ ... }` **hoặc** `[ ... ]`, không trộn chung cả hai.
+
+#### 3. Cascade Notation (`..` và `?..`) & Format số thực
+
+- **`..` (Cascade):** Gọi liên tiếp nhiều method/gán thuộc tính lên cùng một đối tượng mà **vẫn giữ nguyên tham chiếu gốc** (rất tiện cho `StringBuffer`, `List`, builder pattern).
+- **`?..` (Null-aware cascade):** Đặt ở mắt xích đầu tiên; nếu đối tượng gốc là `null`, toàn bộ chuỗi cascade phía sau tự động bỏ qua an toàn mà không ném lỗi.
+- **`.toStringAsFixed(n)`:** Làm tròn và chuyển `num` (`int`/`double`) sang `String` với đúng `n` chữ số thập phân (ví dụ `110.00000000000001.toStringAsFixed(2)` -> `'110.00'`), dùng để né sai số hiển thị số thực IEEE 754 khi in tiền tệ hoặc tỷ lệ.
+
+---
