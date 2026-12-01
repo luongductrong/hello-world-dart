@@ -124,3 +124,27 @@ Gõ code (theo dõi cảnh báo từ Dart extension) -> Lưu (`Ctrl + S` tự fo
 - **Cộng dồn với `.fold<R>(initialValue, (acc, item) => acc + ...)`:** Tương đương `.reduce(fn, init)` bên JS; trả về giá trị cộng dồn mới mà không cần gán lại `acc += ...`.
 
 ---
+
+### Bài 2.2: Tư duy Khai báo — Collection `if`, Collection `for` & Spread
+
+1. **Collection `if` / `else` (Tương đương `{cond && <Comp/>}` trong React JSX):**
+   - Đặt trực tiếp bên trong literal của `List`, `Set` hoặc `Map` (không dùng dấu ngoặc nhọn `{ ... }` bao thân lệnh như `if` thông thường).
+   - Muốn chèn nhiều phần tử cùng lúc theo điều kiện, kết hợp với spread: `if (isAdmin) ...['Mục 1', 'Mục 2'],`.
+2. **Collection `for` (Tương đương `.map()` render danh sách trong JSX):**
+   - Duyệt và tạo phần tử trực tiếp trong collection literal, có thể lồng nhiều tầng `for` và `if`:
+
+```dart
+final activeTeams = <String>[
+  for (final team in teams)
+    if (team['active'] == true) 'Team: ${team['name']}',
+];
+```
+
+3. **Spread (`...`, `...?`) & Null-aware Elements (`?expr` — Dart 3.8+):**
+   - `...list`: trải toàn bộ phần tử của collection khác vào collection hiện tại.
+   - `...?nullableList`: trải an toàn, tự động bỏ qua nếu collection nguồn là `null`.
+   - `?nullableItem` / `'key': ?nullableValue`: chèn 1 phần tử đơn hoặc 1 cặp key-value vào `List` / `Set` / `Map` nếu giá trị khác `null`, tự bỏ qua nếu `null`.
+
+4. **Các hàm kiểm tra & làm phẳng trên `Iterable<T>`:**
+   - `.expand((x) => [...])`: biến mỗi phần tử thành một `Iterable` con rồi trải phẳng thành 1 luồng duy nhất (tương đương `.flatMap()` của JS).
+   - `.any((x) => cond)` / `.every((x) => cond)`: kiểm tra tồn tại / toàn bộ thỏa điều kiện, đều hỗ trợ short-circuiting.

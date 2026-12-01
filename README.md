@@ -24,8 +24,8 @@
 ## Chặng 2: Collections & Tư duy Khai báo (Declarative UI Mindset)
 
 - [x] `List<T>`, `Set<T>`, `Map<K, V>` và bản chất **lazy** của `Iterable<T>` (đối chiếu với Iterator của Rust và sự khác biệt với Array eager của JavaScript)
-- [ ] Cú pháp khai báo đặc trưng của Dart cho Flutter: **Collection `if`**, **Collection `for`** và Spread operator (`...`, `...?`) — đối chiếu trực tiếp với cách render điều kiện và danh sách trong JSX của React
-- [ ] Biến đổi dữ liệu theo hướng hàm: `.map()`, `.where()`, `.fold()`, `.expand()`, `.any()`, `.every()` và cách chốt dữ liệu với `.toList()`
+- [x] Cú pháp khai báo đặc trưng của Dart cho Flutter: **Collection `if`**, **Collection `for`** và Spread operator (`...`, `...?`) — đối chiếu trực tiếp với cách render điều kiện và danh sách trong JSX của React
+- [x] Biến đổi dữ liệu theo hướng hàm: `.map()`, `.where()`, `.fold()`, `.expand()`, `.any()`, `.every()` và cách chốt dữ liệu với `.toList()`
 - [ ] **Bài tập kết Chặng 2:** Trình sinh cây Menu / Danh sách hiển thị động từ dữ liệu người dùng và phân quyền (áp dụng Collection `if`/`for`, null-aware spread và chuỗi xử lý `Iterable`)
 
 ## Chặng 3: OOP kiểu Dart — Class, Constructor, Mixin & Extension
