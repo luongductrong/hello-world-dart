@@ -1,8 +1,8 @@
 # Lộ trình học Dart qua thực hành (Interactive Roadmap)
 
-> **Phương pháp:** Học qua **trao đổi + viết code chạy thử ngay**, mỗi khái niệm gắn với bài toán thực tế và gợi ý từ Dart Analyzer. Không đọc tài liệu chay từ đầu đến cuối.
-> **Mục tiêu:** Nắm vững Dart 3 cốt lõi và tư duy khai báo để bước thẳng sang Flutter.
-> **Nền tảng đối chiếu:** **JavaScript/TypeScript & React** (mạnh), **Rust** (vừa hoàn thành), **Java** (khá), **C** (cơ bản).
+> **Phương pháp:** Học qua **trao đổi + viết code chạy thử ngay**, mỗi khái niệm gắn với bài toán thực tế và gợi ý từ Dart Analyzer. Không đọc tài liệu chay từ đầu đến cuối.  
+> **Mục tiêu:** Nắm vững Dart 3 cốt lõi và tư duy khai báo để bước thẳng sang Flutter.  
+> **Nền tảng đối chiếu:** **JavaScript/TypeScript & React** (mạnh), **Rust** (vừa hoàn thành), **Java** (khá).  
 > **Đồng hành & Hướng dẫn (AI Mentor):** Gemini 4 Neon
 
 ## Chặng 0: Bộ công cụ Dart CLI & Môi trường
@@ -19,7 +19,7 @@
 - [x] Sound Null Safety: `T` vs `T?`, các toán tử `?.`, `??`, `??=`, `!`, cơ chế type promotion và từ khóa `late` (khi nào nên dùng, khi nào dễ gây lỗi runtime)
 - [x] Hàm & Tham số kiểu Dart: arrow syntax `=>`, **named parameters** (`{required String title, int? count}`) và optional positional parameters (`[int x = 0]`) — cú pháp cốt lõi để xây dựng cây Widget trong Flutter
 - [x] Điều khiển luồng cơ bản & Cascade notation (`..`, `?..`)
-- [ ] **Bài tập kết Chặng 1:** Công cụ CLI tạo & kiểm tra cấu hình ứng dụng (kết hợp `final`/`const`, null safety, named parameters, cascade notation và nhập xuất qua `dart:io`)
+- [x] **Bài tập kết Chặng 1:** Công cụ CLI tạo & kiểm tra cấu hình ứng dụng (kết hợp `final`/`const`, null safety, named parameters, cascade notation và nhập xuất qua `dart:io`)
 
 ## Chặng 2: Collections & Tư duy Khai báo (Declarative UI Mindset)
 

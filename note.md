@@ -92,3 +92,15 @@ Gõ code (theo dõi cảnh báo từ Dart extension) -> Lưu (`Ctrl + S` tự fo
 - **`.toStringAsFixed(n)`:** Làm tròn và chuyển `num` (`int`/`double`) sang `String` với đúng `n` chữ số thập phân (ví dụ `110.00000000000001.toStringAsFixed(2)` -> `'110.00'`), dùng để né sai số hiển thị số thực IEEE 754 khi in tiền tệ hoặc tỷ lệ.
 
 ---
+
+### Bài tập kết Chặng 1: Nhập xuất Console (`dart:io`) & Parse kiểu an toàn
+
+1. **Đọc/Ghi Console (`dart:io` & `dart:convert`):**
+   - `stdout.write('...')`: in chuỗi ra màn hình mà **không tự xuống dòng** (dùng cho lời nhắc nhập liệu).
+   - `stdin.readLineSync(encoding: utf8)`: đọc 1 dòng từ bàn phím (trả về `String?`). Truyền `encoding: utf8` (từ `dart:convert`) giúp đọc tiếng Việt có dấu trên Windows không bị lỗi font.
+   - Rút gọn chuẩn hóa input: `final input = stdin.readLineSync(encoding: utf8)?.trim() ?? '';`.
+2. **Ép kiểu chuỗi sang số an toàn (`tryParse`):**
+   - `int.tryParse(str)` và `double.tryParse(str)`: trả về `null` nếu chuỗi không hợp lệ thay vì ném `FormatException` như `int.parse(str)` (tương tự `.parse().ok()` bên Rust).
+   - Kết hợp với `??` để fallback về giá trị mặc định gọn gàng: `final port = int.tryParse(rawPort) ?? defaultPort;`.
+
+---
