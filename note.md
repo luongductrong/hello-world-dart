@@ -182,3 +182,22 @@ final activeTeams = <String>[
    - `factory`: Không tự tạo instance mới mà trả về một đối tượng có sẵn (cache/Singleton) hoặc subclass; không truy cập được `this` bên trong.
 
 ---
+
+### Bài 3.2: Kế thừa (`extends`), `abstract class`, Implicit Interface (`implements`) & Super Parameters
+
+1. **`extends` & Super Parameters (`super.field`):**
+   - Dart chỉ hỗ trợ **đơn kế thừa** (1 class con `extends` tối đa 1 class cha).
+   - **Super Parameters:** Cho phép chuyển tiếp trực tiếp tham số từ constructor con lên constructor cha (`const CreditCard({required super.ownerName})`) mà không cần viết `: super(ownerName: ownerName)`. Lưu ý: loại tham số (positional vs named) ở con và cha phải khớp nhau.
+2. **`abstract class`:**
+   - Không thể khởi tạo trực tiếp; có thể chứa lẫn lộn abstract method/getter (không thân hàm, bắt buộc con cài đặt) và concrete method (đã cài đặt sẵn để con thừa hưởng qua `extends`).
+3. **Implicit Interface (`implements`):**
+   - Mọi `class` bình thường trong Dart đều tự động đóng vai trò là một **interface**.
+   - `class B implements A`: không kế thừa bất kỳ dòng code nào của `A`, mà bắt buộc `@override` lại 100% chữ ký public (fields/getters/setters/methods) của `A`. Một class có thể `implements` nhiều class cùng lúc.
+   - Kết hợp `if (obj is SomeInterface)` để gọi hành vi riêng theo kiểu đa hình an toàn nhờ Type Promotion.
+4. **Getters & Setters (`get` / `set`):**
+   - Định nghĩa thuộc tính tính toán (`String get maskedNumber => ...;`), khi truy cập không dùng cặp ngoặc `()`.
+5. **Giới hạn Type Promotion với Interface độc lập (Khác TypeScript):**
+   - Dart chỉ promote biến `x` từ kiểu `T` sang `S` khi `S` **là kiểu con của `T`** (`S <: T`). Nếu `S` là một interface độc lập không kế thừa `T`, lệnh `if (x is S)` sẽ **không** promote `x` (vì Dart không có intersection type `T & S`).
+   - **Cách xử lý chuẩn Dart 3:** Dùng pattern matching `if (x case S alias) { alias.method(); }` để tạo biến mới mang kiểu `S`, hoặc ép kiểu tường minh `(x as S).method()`.
+
+---
