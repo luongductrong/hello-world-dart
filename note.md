@@ -148,3 +148,16 @@ final activeTeams = <String>[
 4. **Các hàm kiểm tra & làm phẳng trên `Iterable<T>`:**
    - `.expand((x) => [...])`: biến mỗi phần tử thành một `Iterable` con rồi trải phẳng thành 1 luồng duy nhất (tương đương `.flatMap()` của JS).
    - `.any((x) => cond)` / `.every((x) => cond)`: kiểm tra tồn tại / toàn bộ thỏa điều kiện, đều hỗ trợ short-circuiting.
+
+---
+
+### Bài tập kết Chặng 2: `typedef` & Tối ưu Pipeline `Iterable`
+
+1. **Đặt bí danh kiểu với `typedef` (tương đương `type` alias trong TypeScript):**
+   - Dùng để rút gọn các kiểu dữ liệu phức tạp hoặc lồng nhau (ví dụ `typedef ModuleData = Map<String, Object>;`), giúp chữ ký hàm ngắn gọn và dễ bảo trì hơn.
+2. **Nguyên tắc chốt dữ liệu khi tái sử dụng `Iterable`:**
+   - Vì `.where()`, `.map()` là **lazy**, nếu kết quả lọc cần dùng cho nhiều phép tính tiếp theo (đếm `.length`, trải `.expand()`, cộng dồn `.fold()`, kiểm tra `.every()`), hãy gọi `.toList()` một lần để chốt dữ liệu, tránh duyệt lặp lại điều kiện lọc nhiều lần.
+3. **Khai báo cây phân cấp bằng Collection `for` + `if` + Spread `...`:**
+   - Có thể lồng nhiều tầng `for` bên trong `...[...]` để sinh cấu trúc cha-con ngay trong một `List` literal duy nhất mà không cần tạo mảng tạm rồi gọi `.add()`.
+
+---
