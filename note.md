@@ -161,3 +161,24 @@ final activeTeams = <String>[
    - Có thể lồng nhiều tầng `for` bên trong `...[...]` để sinh cấu trúc cha-con ngay trong một `List` literal duy nhất mà không cần tạo mảng tạm rồi gọi `.add()`.
 
 ---
+
+### Bài 3.1: Class, Library Privacy & Hệ thống Constructor trong Dart
+
+#### 1. Đóng gói theo cấp Library (`_`) & Khởi tạo đối tượng
+
+- Khởi tạo object không cần từ khóa `new` (`Product(...)`).
+- **Library Privacy:** Dart không có `public` / `private` / `protected`. Mọi biến, hàm, class bắt đầu bằng dấu gạch dưới `_` (ví dụ `_tag`, `_internal`) đều là **private theo cấp file `.dart` (library)** — các class khác nằm chung file vẫn truy cập được, nhưng file khác `import` vào sẽ bị chặn.
+- Mọi field public tự động sinh sẵn getter (và setter nếu không phải `final`).
+
+#### 2. 5 kiểu Constructor đặc thù
+
+1. **Initializing formals (`this.field`):** Gán trực tiếp tham số vào field ngay trên chữ ký constructor (`const Product({required this.id, this.inStock = true})`), không cần viết thân hàm `this.id = id;`.
+2. **Initializer List (`:`):** Chạy **trước** thân constructor, dùng để gán các field `final` từ dữ liệu tính toán (như trong `fromJson`) hoặc kiểm tra điều kiện bằng `assert(...)`.
+   - _Lưu ý CLI:_ Lệnh `dart run` mặc định bỏ qua `assert`; muốn bật kiểm tra phải chạy `dart run --enable-asserts` (bên Flutter debug mode mặc định bật sẵn).
+3. **Redirecting Constructor (`: this(...)`):** Ủy quyền khởi tạo sang một constructor khác trong cùng class (ví dụ `Product.free(...) : this(id: id, name: name, price: 0.0);`).
+4. **Named Constructor (`ClassName.ten(...)`):** Đặt tên riêng cho từng kịch bản khởi tạo (như `Product.fromJson(Map<String, Object?> json)`). Không thể gắn `const` nếu bên trong có thao tác runtime như tra cứu `Map` hay gọi `.toDouble()`.
+5. **`const` & `factory` Constructor:**
+   - `const`: Yêu cầu **100% field phải là `final`**, giúp các instance trùng giá trị dùng chung 1 vùng nhớ (`identical(a, b) == true`).
+   - `factory`: Không tự tạo instance mới mà trả về một đối tượng có sẵn (cache/Singleton) hoặc subclass; không truy cập được `this` bên trong.
+
+---

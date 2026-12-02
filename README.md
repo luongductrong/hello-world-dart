@@ -30,8 +30,8 @@
 
 ## Chặng 3: OOP kiểu Dart — Class, Constructor, Mixin & Extension
 
-- [ ] Class, thuộc tính và phạm vi đóng gói theo cấp **library** (quy ước tiền tố `_` thay cho từ khóa `private`/`protected` của Java/TS)
-- [ ] Hệ thống Constructor đặc thù của Dart: initializing formals (`this.field`), **Named Constructors** (`User.fromJson`), Initializer List (`: assert(...)`), **`const` Constructor** (quan trọng cho Flutter rebuild) và **`factory` Constructor**
+- [x] Class, thuộc tính và phạm vi đóng gói theo cấp **library** (quy ước tiền tố `_` thay cho từ khóa `private`/`protected` của Java/TS)
+- [x] Hệ thống Constructor đặc thù của Dart: initializing formals (`this.field`), **Named Constructors** (`User.fromJson`), Initializer List (`: assert(...)`), **`const` Constructor** (quan trọng cho Flutter rebuild) và **`factory` Constructor**
 - [ ] Kế thừa & Đa hình: `extends`, `abstract class`, `implements` (mọi class trong Dart đều đóng vai trò implicit interface), getter/setter và `@override`
 - [ ] **Mixins** (`mixin ... on ...`, `with`) và **Extension Methods** (`extension ... on ...`) — hai công cụ tái sử dụng logic xuất hiện dày đặc trong các codebase Flutter thực tế
 - [ ] **Bài tập kết Chặng 3:** Mô phỏng hệ thống Giỏ hàng / Phân quyền mini (áp dụng `const` constructor, `factory`/`fromJson`, mixin chia sẻ hành vi và extension tiện ích)
