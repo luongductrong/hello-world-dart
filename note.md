@@ -201,3 +201,19 @@ final activeTeams = <String>[
    - **Cách xử lý chuẩn Dart 3:** Dùng pattern matching `if (x case S alias) { alias.method(); }` để tạo biến mới mang kiểu `S`, hoặc ép kiểu tường minh `(x as S).method()`.
 
 ---
+
+### Bài 3.3: Mixins & Extension Methods
+
+1. **Mixin (`mixin`, `with`, `on`):**
+   - Dùng để tái sử dụng hành vi (method + state) theo chiều ngang mà không cần kế thừa đơn. Mixin **không có constructor** và không thể khởi tạo trực tiếp.
+   - `mixin A on Base`: ràng buộc mixin `A` chỉ được gắn vào class kế thừa/implement `Base`, nhờ đó bên trong `A` gọi được các method và `super.method()` của `Base`.
+   - **Thứ tự Linearization (Last-win):** Trong `class C extends Base with M1, M2`, `M2` bọc ngoài cùng. Khi gọi `super.render()`, luồng chạy đi ngược từ phải sang trái: `M2 -> M1 -> Base`.
+   - Kiểm tra kiểu bằng `obj is MyMixin` hoạt động bình thường như interface.
+
+2. **Extension Methods (`extension Name on Type`):**
+   - Bổ sung getter/method/operator cho các kiểu có sẵn (kể cả kiểu built-in như `num`, `DateTime` hoặc kiểu nullable như `String?`) mà không cần sửa source code gốc hay bọc wrapper class.
+   - **Static Dispatch (Khác prototype của JS):** Extension được phân giải hoàn toàn ở **compile-time** dựa trên kiểu tĩnh. Gọi extension method trên biến `dynamic` sẽ văng `NoSuchMethodError` ở runtime.
+   - Extension không có tên (`extension on Type`) chỉ dùng được nội bộ trong cùng file (private theo library); muốn export ra ngoài bắt buộc phải đặt tên.
+   - Trong extension trên kiểu nullable (`on T?`), `this` không thể promote trực tiếp — luôn gán vào biến cục bộ `final value = this;` trước khi kiểm tra `null`.
+
+---
