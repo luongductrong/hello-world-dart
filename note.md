@@ -217,3 +217,22 @@ final activeTeams = <String>[
    - Trong extension trên kiểu nullable (`on T?`), `this` không thể promote trực tiếp — luôn gán vào biến cục bộ `final value = this;` trước khi kiểm tra `null`.
 
 ---
+
+### Bài tập kết Chặng 3: Class Modifiers & Template Method Pattern với Mixin
+
+#### 1. Bảng Dart 3 Class Modifiers (Kiểm soát kế thừa ngoài Library)
+
+| Modifier                   | Ý nghĩa & Quy tắc sử dụng                                                                                            |
+| :------------------------- | :------------------------------------------------------------------------------------------------------------------- |
+| `abstract class`           | Không thể khởi tạo trực tiếp; có thể chứa cả abstract lẫn concrete members.                                          |
+| `interface class`          | Có thể khởi tạo trực tiếp, nhưng ở **ngoài file (library)** chỉ được `implements`, cấm `extends`.                    |
+| `abstract interface class` | Chuẩn mực để định nghĩa **Interface thuần túy** trong Dart 3 (không khởi tạo được, bên ngoài chỉ được `implements`). |
+| `base class`               | Cho phép `extends` (để bảo toàn cài đặt gốc/constructor), cấm `implements` ở bên ngoài library.                      |
+| `final class`              | Khóa hoàn toàn cây kế thừa: bên ngoài library cấm cả `extends` lẫn `implements`.                                     |
+
+#### 2. Mixin gọi `super` trên Getter/Method trừu tượng
+
+- Bên trong `mixin M on Base`, từ khóa `super.member` **bắt buộc** phải trỏ tới một cài đặt **cụ thể (concrete)** đã có thân hàm trên `Base` (nếu trỏ tới abstract member sẽ bị compiler báo lỗi).
+- **Giải pháp (Template Method Pattern):** Trên class cha `Base`, tách thành 1 abstract getter cho lớp con cài đặt (`int get baseSubtotal;`) và 1 concrete getter làm điểm neo (`int get subtotal => baseSubtotal;`). Khi đó `mixin` có thể `@override int get subtotal` và gọi `super.subtotal` hợp lệ để bọc thêm logic xử lý bên ngoài.
+
+---
