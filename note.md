@@ -236,3 +236,24 @@ final activeTeams = <String>[
 - **Giải pháp (Template Method Pattern):** Trên class cha `Base`, tách thành 1 abstract getter cho lớp con cài đặt (`int get baseSubtotal;`) và 1 concrete getter làm điểm neo (`int get subtotal => baseSubtotal;`). Khi đó `mixin` có thể `@override int get subtotal` và gọi `super.subtotal` hợp lệ để bọc thêm logic xử lý bên ngoài.
 
 ---
+
+### Bài 4.1: Records & Destructuring Patterns
+
+#### 1. Records (Kiểu tổng hợp ẩn danh, bất biến)
+
+- **3 dạng khai báo:**
+  - Positional: `(int, String)` -> truy cập qua `.$1`, `.$2` (đánh số từ 1, khác Rust từ `.0`). Record 1 phần tử bắt buộc có dấu phẩy: `(42,)`.
+  - Named: `({bool ok, String message})` -> truy cập qua `.ok`, `.message`.
+  - Hybrid: `(bool, {String reason})` -> kết hợp cả hai.
+- **Value Equality & `hashCode` tự động:** Hai Record bằng nhau (`==`) khi cùng cấu trúc kiểu và từng trường tương ứng bằng nhau. Với Named Record, **tên trường là một phần của kiểu**, còn **thứ tự khai báo không ảnh hưởng** (`(x: 1, y: 2) == (y: 2, x: 1)` là `true`).
+- **Ứng dụng thực tế:** Trả về nhiều giá trị từ hàm gọn nhẹ, làm **composite key cho `Map`** (không cần tạo class và override `==`/`hashCode`) hoặc làm tham số truyền vào Provider trong Flutter (Riverpod).
+
+#### 2. Destructuring Patterns & Wildcard `_`
+
+- **Record:** `final (isValid, :reason) = res;` (dấu `:` bóc trường trùng tên; muốn đổi tên dùng `reason: myReason`).
+- **Object (mọi `class`):** `final ServerConfig(:host, port: serverPort) = config;` — bóc trực tiếp qua các public getter của class.
+- **List & Map:** `final [first, _, third, ...rest] = list;` (dùng `...` gom phần còn lại; lưu ý List/Map destructuring kiểm tra độ dài/key ở **runtime**, không khớp sẽ ném `StateError`).
+- **Wildcard `_` (Dart 3.7+):** Không tạo biến thực nên dùng được nhiều dấu `_` trong cùng 1 pattern mà không bị báo lỗi trùng tên.
+- **Hoán đổi nhanh:** `(a, b) = (b, a);`.
+
+---
