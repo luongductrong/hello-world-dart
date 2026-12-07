@@ -283,3 +283,25 @@ final activeTeams = <String>[
   ```
 
 ---
+
+### Bài 4.3: Generics, Xử lý lỗi (`Exception` vs `Error`, `rethrow`) & Pattern `Result<T, E>`
+
+#### 1. Reified Generics & Ràng buộc Non-nullable
+
+- **Reified Generics (Khác Java & TypeScript):** Dart giữ nguyên thông tin kiểu Generic tới tận **runtime**, cho phép kiểm tra `list is List<String>` hoặc in tên kiểu `$K`, `$V` lúc chương trình đang chạy.
+- **Cận trên ngầm định `Object?`:** Khai báo `class Cache<T>` mặc định cho phép truyền kiểu nullable (`Cache<int?>`). Muốn cấm `null`, bắt buộc ràng buộc tường minh: `class Cache<K extends Object, V extends Object>`.
+
+#### 2. `Exception` vs `Error` & `rethrow;` vs `throw e;`
+
+- **`Exception`** (`FormatException`, `TimeoutException`...): lỗi dự đoán được từ dữ liệu/môi trường bên ngoài (tương đương `Result::Err` Rust) -> bắt bằng `try / on SpecificException catch (e, stackTrace)` và xử lý tử tế.
+- **`Error`** (`RangeError`, `StateError`, `AssertionError`...): lỗi logic do lập trình viên (tương đương `panic!` Rust) -> không nên `catch` để che giấu, cần sửa tận gốc.
+- **`rethrow;` vs `throw e;`:**
+  - `rethrow;` đẩy ngoại lệ lên tầng trên và **bảo toàn 100% Stack Trace gốc** (luật lint `use_rethrow_when_possible` luôn khuyến nghị dùng).
+  - `throw e;` tạo điểm ném lỗi mới tại chỗ, **xóa mất dấu vết hàm sâu bên trong** đã phát sinh lỗi.
+
+#### 3. Pattern `Result<T, E>` & Phân biệt `switch` statement / expression
+
+- Kết hợp `sealed class Result<T, E>` với hai nhánh `final class Ok<T, E>` và `final class Err<T, E>` giúp thể hiện rõ khả năng thất bại ngay trên chữ ký hàm, hỗ trợ nối chuỗi `.map()`, `.getOrElse()` và bắt buộc người gọi xử lý đủ nhánh bằng `switch`.
+- **`switch` statement vs `switch` expression:** Đứng độc lập không gán/trả về giá trị là `switch` statement (dùng `case ...:`); đặt trong vị trí biểu thức (`return switch (...)`, `final msg = switch (...)`, `print(switch (...))`) là `switch` expression (dùng `=>`, ngăn cách bằng `,` và tự động kiểm tra vét cạn).
+
+---
