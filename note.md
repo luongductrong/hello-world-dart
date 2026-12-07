@@ -257,3 +257,29 @@ final activeTeams = <String>[
 - **Hoán đổi nhanh:** `(a, b) = (b, a);`.
 
 ---
+
+### Bài 4.2: Enhanced Enums, Sealed Classes, Switch Expressions & Dot Shorthands
+
+#### 1. Enhanced `enum` & Dot Shorthands (`.member` — Dart 3.10+)
+
+- **Enhanced `enum`:** Hoạt động như một `class` bị giới hạn sẵn số lượng instance; chứa được `final` fields, `const` constructor, getters/methods, `implements` interface và trộn `with` mixin. Danh sách giá trị kết thúc bằng dấu `;` nếu phía dưới có thêm khai báo.
+- **Dot Shorthands (`.member`):** Khi trình biên dịch đã biết rõ kiểu đích (từ khai báo biến, tham số hàm, hoặc biểu thức trong `switch`), có thể bỏ tên kiểu và gọi thẳng `.tenThanhVien`:
+  - `OrderStatus current = .shipping;`
+  - `statusActionHint(.delivered)`
+  - Dùng được cho giá trị enum, static member và named constructor (vd `padding: .all(16)` trong Flutter).
+
+#### 2. `sealed class` (Algebraic Data Types — Tương đương `enum` mang dữ liệu của Rust)
+
+- Ngầm là `abstract` (không khởi tạo trực tiếp) và **đóng kín trong cùng 1 file `.dart`** (file ngoài không thể `extends` hoặc `implements`).
+- Các class con thường gắn `final class` để khóa tầng lá.
+- **Exhaustiveness Checking:** Khi dùng `switch` trên biến kiểu `sealed class`, compiler bắt buộc xử lý đủ 100% class con (thiếu nhánh báo lỗi ngay lúc compile, tránh dùng nhánh mặc định `_` nếu muốn tận dụng kiểm tra này).
+
+#### 3. `switch` Expression & `if-case`
+
+- **`switch` expression:** Trả về trực tiếp giá trị, ngăn cách nhánh bằng dấu `,`, hỗ trợ lồng Object/List/Map pattern, so khớp hằng số/quan hệ (`>= 500`, `isPermanent: true`) và điều kiện phụ `when`. Lưu ý: nhánh có `when` không được tính là bao phủ trọn vẹn kiểu đó nên cần có nhánh dự phòng phía dưới.
+- **`if-case` (Tương đương `if let` của Rust):** Kiểm tra kiểu, cấu trúc JSON/Object và giải nén biến an toàn trong 1 bước mà không cần ép kiểu `as` hay kiểm tra `!= null` rời rạc:
+  ```dart
+  if (json case {'id': final int id, 'score': final num score} when id > 0) { ... }
+  ```
+
+---

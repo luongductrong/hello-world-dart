@@ -24,10 +24,12 @@
 
 // import 'package:hello_world/stage_3.dart' as stage_3;
 
-import 'package:hello_world/lesson_4_1.dart' as lesson_4_1;
+// import 'package:hello_world/lesson_4_1.dart' as lesson_4_1;
+
+import 'package:hello_world/lesson_4_2.dart' as lesson_4_2;
 
 void main(List<String> arguments) {
   // print('Hello world: ${hello_world.calculate()}!');
 
-  lesson_4_1.run();
+  lesson_4_2.run();
 }

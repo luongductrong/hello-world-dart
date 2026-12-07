@@ -39,8 +39,8 @@
 ## Chặng 4: Dart 3 Hiện đại — Records, Patterns, Sealed Classes & Xử lý lỗi
 
 - [x] **Records** (`(int, String)`, `({bool ok, String message})`): kiểu dữ liệu bất biến gọn nhẹ, so sánh theo giá trị (value equality) và trả về nhiều giá trị từ hàm
-- [ ] **Class Modifiers** (`sealed`, `final`, `base`, `interface`) và Enhanced `enum` — trọng tâm là dùng `sealed class` để mô hình hóa Algebraic Data Types (tương đương `enum` mang dữ liệu của Rust)
-- [ ] **Pattern Matching & Switch Expressions**: destructuring Object/Record/List/Map, điều kiện `when`, `if-case` và cơ chế kiểm tra vét cạn (exhaustiveness checking) ở compile-time
+- [x] **Class Modifiers** (`sealed`, `final`, `base`, `interface`) và Enhanced `enum` — trọng tâm là dùng `sealed class` để mô hình hóa Algebraic Data Types (tương đương `enum` mang dữ liệu của Rust)
+- [x] **Pattern Matching & Switch Expressions**: destructuring Object/Record/List/Map, điều kiện `when`, `if-case` và cơ chế kiểm tra vét cạn (exhaustiveness checking) ở compile-time
 - [ ] Generics (`<T extends ...>`) & Xử lý lỗi: phân biệt `Exception` vs `Error`, `try / on SpecificException catch (e, st) / finally`, `rethrow`, và cách tự xây dựng pattern `Result<T, E>` bằng `sealed class` (chuyển giao tư duy xử lý lỗi tường minh từ Rust)
 - [ ] **Bài tập kết Chặng 4:** Bộ quản lý trạng thái gọi API (`Loading` / `Success` / `Failure`) sử dụng `sealed class`, `Record` và `switch` expression (tư duy nền cho BLoC / Riverpod trong Flutter)
 
