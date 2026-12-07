@@ -42,7 +42,7 @@
 - [x] **Class Modifiers** (`sealed`, `final`, `base`, `interface`) và Enhanced `enum` — trọng tâm là dùng `sealed class` để mô hình hóa Algebraic Data Types (tương đương `enum` mang dữ liệu của Rust)
 - [x] **Pattern Matching & Switch Expressions**: destructuring Object/Record/List/Map, điều kiện `when`, `if-case` và cơ chế kiểm tra vét cạn (exhaustiveness checking) ở compile-time
 - [x] Generics (`<T extends ...>`) & Xử lý lỗi: phân biệt `Exception` vs `Error`, `try / on SpecificException catch (e, st) / finally`, `rethrow`, và cách tự xây dựng pattern `Result<T, E>` bằng `sealed class` (chuyển giao tư duy xử lý lỗi tường minh từ Rust)
-- [ ] **Bài tập kết Chặng 4:** Bộ quản lý trạng thái gọi API (`Loading` / `Success` / `Failure`) sử dụng `sealed class`, `Record` và `switch` expression (tư duy nền cho BLoC / Riverpod trong Flutter)
+- [x] **Bài tập kết Chặng 4:** Bộ quản lý trạng thái gọi API (`Loading` / `Success` / `Failure`) sử dụng `sealed class`, `Record` và `switch` expression (tư duy nền cho BLoC / Riverpod trong Flutter)
 
 ## Chặng 5: Bất đồng bộ (Async), Stream, Isolates & Mini-Project Tổng hợp
 

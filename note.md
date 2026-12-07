@@ -305,3 +305,12 @@ final activeTeams = <String>[
 - **`switch` statement vs `switch` expression:** Đứng độc lập không gán/trả về giá trị là `switch` statement (dùng `case ...:`); đặt trong vị trí biểu thức (`return switch (...)`, `final msg = switch (...)`, `print(switch (...))`) là `switch` expression (dùng `=>`, ngăn cách bằng `,` và tự động kiểm tra vét cạn).
 
 ---
+
+### Bài tập kết Chặng 4: Kiến trúc Quản lý Trạng thái (Repository -> Controller -> View)
+
+- **Phân tách 3 tầng rõ ràng:**
+  1. **Model & Repository:** Validate dữ liệu thô bằng `if-case` và trả về `Result<T, ApiError>` (thường bọc cùng Named Record như `({List<Article> items, PageInfo pagination})`) để ép tầng trên xử lý lỗi tường minh.
+  2. **Controller:** Giữ trạng thái hiện tại `UiState<T>`, phát trạng thái mới qua `_emit(...)`. Khi làm mới dữ liệu (_pull-to-refresh_), trích xuất dữ liệu cũ từ `UiSuccess` đưa vào `UiLoading(previousData: ...)` để giao diện không bị chớp trắng.
+  3. **View (`renderScreen`):** Hàm thuần (pure function) dùng `switch` expression vét cạn toàn bộ biến thể của `sealed class UiState<T>` để ánh xạ thành giao diện.
+
+---
