@@ -314,3 +314,24 @@ final activeTeams = <String>[
   3. **View (`renderScreen`):** Hàm thuần (pure function) dùng `switch` expression vét cạn toàn bộ biến thể của `sealed class UiState<T>` để ánh xạ thành giao diện.
 
 ---
+
+### Bài 5.1: Event Loop, `Future<T>`, `async`/`await` & Record `.wait`
+
+1. **Single-Threaded Event Loop (2 hàng đợi):**
+   - Mỗi Isolate của Dart chạy trên 1 thread duy nhất với thứ tự ưu tiên: **Code đồng bộ (Sync) -> Microtask Queue (`Future.microtask`) -> Event Queue (`Future(...)`, `Future.delayed`, I/O, UI events)**.
+   - Event Loop luôn vét cạn Microtask Queue trước khi lấy đúng 1 tác vụ từ Event Queue.
+2. **Bản chất `Future<T>` (Eager / Hot — giống JS `Promise`, khác Rust `Future`):**
+   - Thân hàm `async` bắt đầu chạy ngay thời điểm được gọi cho tới khi gặp `await` đầu tiên.
+   - `Future<T>` trong Dart **không thể tự hủy** khi `.timeout()` xảy ra; `.timeout()` chỉ ngừng chờ và ném `TimeoutException` (hoặc chạy `onTimeout`).
+   - Kiểu `FutureOr<T>` (`dart:async`): nhận cả giá trị đồng bộ `T` lẫn `Future<T>`.
+   - Dùng `unawaited(future)` (`dart:async`) nếu cố ý chạy ngầm không cần `await`.
+3. **Chạy song song với Record `.wait` (Dart 3):**
+   - Khác với `Future.wait([...])` bị gom chung 1 kiểu trả về `List<T>`, Record `.wait` chạy song song nhiều `Future` **khác kiểu nhau** và giữ nguyên 100% Type Safety khi destructure:
+
+   ```dart
+      final (name, count, balance) = await (fetchUserName(), fetchCartCount(), fetchWalletBalance()).wait;
+   ```
+
+   - Kết hợp Result<T, E> cho từng hàm con để tránh một Future lỗi làm nổ ParallelWaitError cho cả nhóm.
+
+---
