@@ -34,10 +34,12 @@
 
 // import 'package:hello_world/lesson_5_1.dart' as lesson_5_1;
 
-import 'package:hello_world/lesson_5_2.dart' as lesson_5_2;
+// import 'package:hello_world/lesson_5_2.dart' as lesson_5_2;
+
+import 'package:hello_world/lesson_5_3.dart' as lesson_5_3;
 
 Future<void> main(List<String> arguments) async {
   // print('Hello world: ${hello_world.calculate()}!');
 
-  await lesson_5_2.run();
+  await lesson_5_3.run();
 }

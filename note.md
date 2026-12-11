@@ -350,3 +350,21 @@ final activeTeams = <String>[
    - **`.distinct()`:** Lọc bỏ các giá trị dữ liệu liên tiếp trùng nhau (`==`), rất hay dùng để giảm số lần rebuild UI thừa (sự kiện lỗi từ `addError` không làm mất trạng thái nhớ của `.distinct()`).
 
 ---
+
+### Bài 5.3: Isolates, `Isolate.run()` & Xử lý Đa nhân (Concurrency vs Parallelism)
+
+1. **Bản chất Isolate (Không chia sẻ bộ nhớ -> Không Data Race):**
+   - Mỗi Isolate có **Heap riêng**, **GC riêng** và **Event Loop riêng**. Giao tiếp giữa các Isolate bắt buộc qua truyền tin nhắn (`SendPort` / `ReceivePort`), không cần `Mutex`/`Lock`.
+   - `Future`/`Stream` giải quyết **Concurrency** (tác vụ I/O-bound trên 1 thread); `Isolate` giải quyết **Parallelism** (tác vụ CPU-bound nặng trên nhiều nhân CPU để tránh chặn Event Loop gây _UI Jank_).
+2. **`Isolate.run(() => ...)` (Dùng cho tác vụ chạy 1 lần — 90% trường hợp):**
+   - Tự động tạo Worker Isolate -> chạy hàm -> trả `Future<R>` (chuyển giao quyền sở hữu $O(1)$ trong Isolate Group) -> tự hủy Worker.
+   - _Lưu ý closure:_ Không được capture các đối tượng gắn chặt với Isolate gốc như `Socket`, `ReceivePort`, `StreamController`; chỉ truyền dữ liệu thuần (`int`, `String`, `List`, `Map`, `Record`, model thuần).
+3. **Long-lived Worker Isolate (`Isolate.spawn` + `ReceivePort` / `SendPort`):**
+   - **Handshake 2 chiều:** Main tạo `mainReceivePort` -> truyền `mainReceivePort.sendPort` vào `Isolate.spawn` -> Worker tạo `workerReceivePort` và gửi ngược `workerReceivePort.sendPort` về cho Main.
+   - Dùng **`StreamIterator`** bọc `ReceivePort` để đọc tin nhắn theo kiểu **pull tuần tự từng bước** (`await events.moveNext()` -> `events.current`).
+   - **Bắt buộc đóng port:** Luôn gọi `receivePort.close()` (và `await events.cancel()`) ở cả Main lẫn Worker khi xong việc, nếu không chương trình sẽ treo vĩnh viễn.
+4. **Phân biệt vị trí `final` trong Record Pattern:**
+   - Khai báo biến (Declaration): `final (int id, int count) = record;` (`final` ở ngoài).
+   - So khớp mẫu (`case` / `if-case`): `case (final int id, final int count):` (`final` ở trong).
+
+---

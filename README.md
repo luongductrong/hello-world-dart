@@ -48,6 +48,6 @@
 
 - [x] Buổi 5.1: Event Loop trong Dart (Microtask queue vs Event queue — đối chiếu JS) và `Future<T>`, `async`/`await`, `Future.wait`, xử lý lỗi bất đồng bộ
 - [x] Buổi 5.2: **`Stream<T>`** — nền tảng của `StreamBuilder`, BLoC và dữ liệu realtime (`async*`, `yield`, `listen`, `StreamController`, Single-subscription vs Broadcast stream)
-- [ ] Buổi 5.3: Tổng quan về **Isolates** (`Isolate.run()`) — mô hình đa luồng không chia sẻ bộ nhớ (đối chiếu Web Workers của JS và OS Thread của Rust để hiểu cách tránh giật khung hình trong Flutter)
+- [x] Buổi 5.3: Tổng quan về **Isolates** (`Isolate.run()`) — mô hình đa luồng không chia sẻ bộ nhớ (đối chiếu Web Workers của JS và OS Thread của Rust để hiểu cách tránh giật khung hình trong Flutter)
 - [ ] Buổi 5.4: Tổ chức code (`import` với `show`/`hide`/`as`, barrel file `export`, nắm khái niệm `part`/`part of`), JSON serialization (`dart:convert`) và viết Unit Test với `package:test` (`dart test`)
 - [ ] Buổi 5.5: **Mini-Project Capstone Chặng 5:** Ứng dụng CLI Quản lý & Theo dõi Tác vụ bất đồng bộ (tích hợp `Future`/`Stream`, đọc ghi JSON với `fromJson`/`toJson`, quản lý trạng thái bằng `sealed class`, đẩy tác vụ nặng sang `Isolate.run` và có bộ Unit Test hoàn chỉnh)
