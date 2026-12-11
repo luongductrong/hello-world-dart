@@ -335,3 +335,18 @@ final activeTeams = <String>[
    - Kết hợp Result<T, E> cho từng hàm con để tránh một Future lỗi làm nổ ParallelWaitError cho cả nhóm.
 
 ---
+
+### Bài 5.2: `Stream<T>`, Generator `async*`/`yield` & `StreamController`
+
+1. **Single-Subscription Stream vs Broadcast Stream:**
+   - **Single-Subscription (mặc định):** Chỉ cho phép **1 listener duy nhất** (người thứ 2 gọi `.listen()` sẽ ném `StateError`). Chạy lazy (chỉ phát khi có người nghe), hỗ trợ `pause`/`resume` đầy đủ.
+   - **Broadcast (`StreamController.broadcast()`):** Cho phép nhiều listener cùng lúc; người nghe mới chỉ nhận sự kiện từ thời điểm đăng ký trở đi (không tự phát lại giá trị cũ).
+2. **Tạo Stream khai báo với `async*`, `yield` & `yield*`:**
+   - `yield x;` đẩy từng giá trị ra Stream; `yield* otherStream;` nối toàn bộ một Stream con vào Stream hiện tại.
+   - Khi bên ngoài dừng sớm (`.take(n)` hoặc `sub.cancel()`), hàm `async*` tự thoát ở lệnh `yield` tiếp theo và luôn chạy khối `finally` để dọn dẹp tài nguyên.
+3. **Kiểm soát chủ động bằng `StreamController<T>` & `StreamSubscription<T>`:**
+   - Đóng gói tốt: giữ `StreamController` làm `private` (chỉ nội bộ gọi `.add()` / `.addError()`), chỉ mở `public` getter `Stream<T> get stream`.
+   - Luôn gọi `await controller.close()` khi hủy store và gọi `await subscription.cancel()` trong `dispose()` của Widget nếu Stream sống lâu hơn màn hình để tránh **Memory Leak**.
+   - **`.distinct()`:** Lọc bỏ các giá trị dữ liệu liên tiếp trùng nhau (`==`), rất hay dùng để giảm số lần rebuild UI thừa (sự kiện lỗi từ `addError` không làm mất trạng thái nhớ của `.distinct()`).
+
+---
