@@ -368,3 +368,21 @@ final activeTeams = <String>[
    - So khớp mẫu (`case` / `if-case`): `case (final int id, final int count):` (`final` ở trong).
 
 ---
+
+### Bài 5.4: Tổ chức Code, JSON Serialization (`dart:convert`) & Unit Test (`package:test`)
+
+1. **Module System (`import`, `export`, `part`/`part of`):**
+   - `import '...' show A, B;` (chỉ lấy ký hiệu cần), `hide C` (loại bỏ), `as prefix` (tránh xung đột tên).
+   - **Barrel file (`export`):** Gom và lọc API public cho cả feature (`export 'task_formatter.dart' show formatTaskLine;`).
+   - **`part` / `part of`:** Gộp nhiều file vật lý thành **1 Library duy nhất** (dùng chung phạm vi `_private` và import từ file gốc). Ưu tiên tách library riêng bằng `import`/`export`; chỉ dùng `part` cho code-gen (`.g.dart`, `.freezed.dart`) hoặc tách các nhánh của `sealed class`.
+2. **JSON Serialization với `dart:convert`:**
+   - `jsonEncode` / `JsonEncoder.withIndent('  ').convert(...)` tự động gọi `toJson()` thông qua lời gọi động (`dynamic`) -> `toJson()` **bắt buộc** nằm trong `class` (không viết trong `extension`).
+   - `DateTime` dùng `.toIso8601String()` / `DateTime.tryParse(...)`; `enum` dùng `.name` / `Enum.values.asNameMap()[raw]`.
+   - `jsonDecode` trả về `dynamic` -> luôn khóa ngay vào `final Object? raw = jsonDecode(...)` rồi bóc tách bằng `if-case`.
+3. **Unit Test với `package:test` (`dart test -r expanded`):**
+   - Tổ chức bằng `group`, `test`, `setUp`/`tearDown`.
+   - Model cần override `operator ==` và `hashCode` (`Object.hash(...)`) để `expect(decoded, equals(original))` so sánh theo giá trị.
+   - Bọc trong closure khi test exception: `expect(() => fn(), throwsA(isA<FormatException>()))`.
+   - Dùng `await expectLater(future, completion(...))` cho `Future` và `await expectLater(stream, emitsInOrder([..., emitsDone]))` cho `Stream`.
+
+---
